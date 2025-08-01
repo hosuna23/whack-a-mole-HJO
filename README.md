@@ -1,68 +1,63 @@
-# Whack a Mole
+# Proper Plants
 
-![A mole sits in a field of holes. The current score is 8.](example.png)
+![A site showing a cart with some items picked out from a grid of available plants.](example.png)
 
-Whack a Mole is a classic arcade game that consists of a cabinet with a play area and a
-large mallet. Points are scored by whacking each mole as it appears. You will be making a
-simple web version of this game!
+Welcome to Proper Plants, a thriving local nursery that offers a wide selection of plants
+for your landscaping needs! In this workshop, you'll create a landing page for this
+fictional store that showcases a grid of available plants. Users will be able to add
+plants to their cart as well as change the quantity of something already in their cart, or
+remove an item from the cart altogether.
 
-A [live demo of the finished project](https://fsa-whack-a-mole.netlify.app/) is available
-for you to reference.
+A [live demo of the finished project](https://proper-plants.netlify.app/) is available for
+you to reference.
 
 ## Requirements
 
-It's up to you how you would like to build this, as long as your submission meets the
-following requirements! Read them carefully _before_ you start working. As always, you
-are highly encouraged to reference previous solutions.
-
-> [!TIP]
->
-> The hole and mole images are provided for you in the `public/` directory.
-> See `index.css` for an example of how to use them as background images.
+You'll be building this project from scratch! You are highly encouraged to reference previous solutions.
+Your submission should meet the following requirements.
 
 ### Project Architecture
 
-1. Your application is organized into separate components.
-2. All game logic, such as starting the game or increasing the score, is managed inside a
-   game context.
-3. That game context is provided to your components via a provider and custom hook.
-4. Arrays in state are not directly mutated.
+1. Each component is defined in its own file. In the future, this won't always be
+   necessary, but the intention here is to get practice with importing and exporting
+   components.
+2. Folders are used to organize related components and files.
 
-### Features
+### App
 
-5. When the page first loads, the user is greeted with a welcome screen containing
-   instructions and a play button.
-6. When the play button is clicked, the page switches to the main playing area, which
-   displays a current score of 0, a restart button, and a number of holes. There is a
-   single mole in one of the holes.
-7. When the mole is clicked, it will move from its current hole to another randomly selected
-   hole. (It's fine if the randomly selected hole happens to be the same hole.)
-8. When the mole is clicked, the score goes up by 1.
-9. If the user presses the restart button, they are sent back to the welcome screen.
-10. If the user plays again after restarting, the score is reset to 0 and the mole moves to
-    a new random position.
+3. The cart is managed as a state variable in `<App>`.
+4. Functions to add items to or remove items from the cart are defined in `<App>`.
+   These functions should update the cart in state.
+5. The cart array in state is updated by using array methods such as `map` and `filter`
+   to avoid direct array mutation.
 
-### Extensions
+> [!WARNING]
+>
+> In React, arrays should be treated as immutable when you store them in state. When you
+> want to update an array stored in state, you need to either make a copy of an existing
+> one or create a new array. See [this documentation on updating arrays in state](https://react.dev/learn/updating-arrays-in-state)
+> for more details on how to do so.
 
-Make sure you've fulfilled all of the requirements before starting these extensions. These are optional but will be great practice!
+### Plants
 
-1. Adjust the mole behavior so that it will always choose a new hole to go to when
-   clicked. It should never randomly select the hole that it's already in.\
-   _Hint: you will need to use a while loop!_
-2. Keep track of high scores on the welcome screen. The user's current score is saved
-   whenever they restart the game.
+A hard-coded array of plants has already been provided for you in `src/data.js`.
 
-This next extension will require a technique that you'll learn in the next block! Come
-back to this in the future.
+6. Users can see the image and name of every plant in that array of plants.
+   - The image is just an emoji character!
+7. Each plant has an "Add to cart" button.
+   - If the plant is already in the cart, the button will increase its quantity by 1.
+   - If the plant is not in the cart, the button will add it to the cart with a quantity of 1.
+8. This code is organized into _at least_ two separate components.
 
-3. Make the game timed. When the user presses play, they will now see a visible timer that
-   starts at 15 seconds and counts down by 1 each second. When the timer hits 0, it should
-   stop counting down and the user should no longer be able to click a mole.
+### Cart
 
-   - Use [setInterval](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval) for the countdown
-   - Use [clearInterval](https://developer.mozilla.org/en-US/docs/Web/API/Window/clearInterval) to stop the timer
-   - Use `useRef` to keep a reference to the interval to clear
-   - Use `useEffect` to stop the game when the timer hits 0
+9. The cart renders a cart item for each plant the user has added.
+10. Each cart item shows the image and name of the plant.
+11. Each cart item shows the quantity of the plant.
+12. Each cart item has two buttons. One button decrements the quantity,
+    and the other increments it.
+13. If the quantity of a cart item is ever 0 or below, that item is removed from the cart.
+14. This code is organized into _at least_ two separate components.
 
 ## Submission
 
